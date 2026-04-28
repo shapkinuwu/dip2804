@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
+    <title>Spectra — Чтение</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Merriweather:wght@300;400;700;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* ========== ОРИГИНАЛЬНЫЕ СТИЛИ ========== */
+        :root {
+            --primary-h: 238;
+            --primary-s: 83%;
+            --primary-l: 67%;
+            --primary: hsl(var(--primary-h), var(--primary-s), var(--primary-l));
+            --primary-light: hsl(var(--primary-h), 85%, 75%);
+            --primary-dark: hsl(var(--primary-h), 70%, 55%);
+            --primary-soft: hsla(var(--primary-h), var(--primary-s), var(--primary-l), 0.08);
+            --primary-glow: 0 0 30px hsla(var(--primary-h), var(--primary-s), var(--primary-l), 0.3);
+            --bg-h: 240;
+            --bg-s: 20%;
+            --bg-l: 99%;
+            --bg: hsl(var(--bg-h), var(--bg-s), var(--bg-l));
+            --bg-gradient: radial-gradient(circle at 0% 0%, hsl(240, 50%, 98%), hsl(240, 20%, 99%));
+            --surface-h: 0;
+            --surface-s: 0%;
+            --surface-l: 100%;
+            --surface: hsla(var(--surface-h), var(--surface-s), var(--surface-l), 0.8);
+            --surface-solid: hsl(var(--surface-h), var(--surface-s), var(--surface-l));
+            --surface-hover: hsl(220, 50%, 97%);
+            --text-primary-h: 222;
+            --text-primary-s: 47%;
+            --text-primary-l: 11%;
+            --text-primary: hsl(var(--text-primary-h), var(--text-primary-s), var(--text-primary-l));
+            --text-secondary: hsl(215, 25%, 27%);
+            --text-tertiary: hsl(215, 16%, 47%);
+            --text-muted: hsl(215, 20%, 65%);
+            --border-h: 210;
+            --border-s: 20%;
+            --border-l: 90%;
+            --border: hsl(var(--border-h), var(--border-s), var(--border-l));
+            --border-light: hsla(var(--border-h), var(--border-s), var(--border-l), 0.6);
+            --border-active: var(--primary);
+            --shadow-xs: 0 2px 8px hsla(0, 0%, 0%, 0.02);
+            --shadow-sm: 0 4px 16px hsla(0, 0%, 0%, 0.02);
+            --shadow-md: 0 8px 24px hsla(0, 0%, 0%, 0.03);
+            --shadow-lg: 0 20px 32px -8px hsla(0, 0%, 0%, 0.04);
+            --shadow-xl: 0 30px 48px -12px hsla(0, 0%, 0%, 0.08);
+            --shadow-glow: 0 0 0 2px hsla(var(--primary-h), var(--primary-s), var(--primary-l), 0.1), 0 8px 20px hsla(var(--primary-h), var(--primary-s), var(--primary-l), 0.15);
+            --shadow-2xl: 0 40px 64px -16px hsla(0, 0%, 0%, 0.12);
+            --gradient-primary: linear-gradient(145deg, hsl(238, 83%, 67%), hsl(258, 70%, 65%));
+            --gradient-sunset: linear-gradient(135deg, hsl(238, 83%, 67%), hsl(280, 70%, 65%), hsl(320, 80%, 65%));
+            --reading-font: 'Inter', sans-serif;
+            --reading-font-size: 18px;
+            --reading-line-height: 1.6;
+            --reading-paragraph-spacing: 1.2rem;
+            --reading-margin-width: 15%;
+            --reading-text-align: justify;
+            --reading-hyphens: auto;
+            --reading-brightness: 100%;
+            --reading-theme: 'classic';
+            --radius-xs: clamp(4px, 1vw, 8px);
+            --radius-sm: clamp(8px, 1.5vw, 12px);
+            --radius-md: clamp(12px, 2vw, 16px);
+            --radius-lg: clamp(16px, 3vw, 24px);
+            --radius-xl: clamp(20px, 4vw, 32px);
+            --radius-xxl: clamp(24px, 6vw, 40px);
+            --radius-full: 9999px;
+            --blur: blur(20px);
+            --blur-strong: blur(40px);
+            --transition-base: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-bounce: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            --font-serif: 'Merriweather', Georgia, 'Times New Roman', serif;
+            --font-arial: 'Arial', 'Helvetica', sans-serif;
+            --header-height: 70px;
+            --progress-height: 4px;
+            --safe-area-top: env(safe-area-inset-top);
+            --safe-area-bottom: env(safe-area-inset-bottom);
+            --success: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+        }
+
+        body[data-theme="dark"] {
+            --bg-h: 225;
+            --bg-s: 25%;
+            --bg-l: 9%;
+            --bg: hsl(var(--bg-h), var(--bg-s), var(--bg-l));
+            --bg-gradient: radial-gradient(circle at 30% 30%, hsl(225, 20%, 12%), hsl(225, 25%, 7%));
+            --surface-h: 220;
+            --surface-s: 20%;
+            --surface-l: 14%;
+            --surface: hsla(var(--surface-h), var(--surface-s), var(--surface-l), 0.85);
+            --surface-solid: hsl(var(--surface-h), var(--surface-s), var(--surface-l));
+            --surface-hover: hsl(220, 18%, 20%);
+            --text-primary-h: 210;
+            --text-primary-s: 40%;
+            --text-primary-l: 96%;
+            --text-primary: hsl(var(--text-primary-h), var(--text-primary-s), var(--text-primary-l));
+            --text-secondary: hsl(210, 30%, 90%);
+            --text-tertiary: hsl(210, 20%, 80%);
+            --border-h: 215;
+            --border-s: 20%;
+            --border-l: 25%;
+            --border: hsl(var(--border-h), var(--border-s), var(--border-l));
+            --border-light: hsla(var(--border-h), var(--border-s), var(--border-l), 0.6);
+            --primary: hsl(230, 80%, 74%);
+        }
+
+        body[data-reading-theme="classic"] {
+            --bg: #faf7f2;
+            --bg-gradient: none;
+            --text-primary: #2c3e50;
+            --surface-solid: #fffefc;
+            --border: #e6e0d4;
+        }
+
+        body[data-reading-theme="sepia"] {
+            --bg: #fbf7e9;
+            --bg-gradient: none;
+            --text-primary: #5b4636;
+            --surface-solid: #fffbf0;
+            --border: #dcd0c0;
+        }
+
+        body[data-reading-theme="night"] {
+            --bg: #1a1e24;
+            --bg-gradient: none;
+            --text-primary: #b3c5d7;
+            --surface-solid: #232a33;
+            --border: #3a4450;
+        }
+
+        body[data-reading-theme="forest"] {
+            --bg: #e8f0e0;
+            --bg-gradient: none;
+            --text-primary: #2c4a3b;
+            --surface-solid: #f5f9f0;
+            --border: #b8d0b0;
+        }
+
+        body[data-reading-theme="radiation"] {
+            --bg: #0a0f0f;
+            --bg-gradient: radial-gradient(circle at 30% 50%, #1a3a2a, #0c1414);
+            --text-primary: #a8ffc0;
+            --surface-solid: #1a2a25;
+            --surface: rgba(26, 42, 37, 0.9);
+            --border: #3a6a55;
+            --primary: #4aff8c;
+            --primary-glow: 0 0 30px rgba(74, 255, 140, 0.2);
+        }
+
+        body[data-reading-theme="radiation"] .book-content {
+            text-shadow: 0 0 5px rgba(74, 255, 140, 0.1);
+        }
+
+        body[data-font="inter"] {
+            --reading-font: var(--font-sans);
+        }
+
+        body[data-font="merriweather"] {
+            --reading-font: var(--font-serif);
+        }
+
+        body[data-font="arial"] {
+            --reading-font: var(--font-arial);
+        }
+
+        body[data-font-size="small"] {
+            --reading-font-size: 16px;
+        }
+
+        body[data-font-size="medium"] {
+            --reading-font-size: 18px;
+        }
+
+        body[data-font-size="large"] {
+            --reading-font-size: 20px;
+        }
+
+        body[data-font-size="xlarge"] {
+            --reading-font-size: 22px;
+        }
+
+        body[data-line-height="small"] {
+            --reading-line-height: 1.4;
+        }
+
+        body[data-line-height="normal"] {
+            --reading-line-height: 1.6;
+        }
+
+        body[data-line-height="large"] {
+            --reading-line-height: 1.8;
+        }
+
+        body[data-line-height="xlarge"] {
+            --reading-line-height: 2;
+        }
+
+        body[data-paragraph-spacing="small"] {
+            --reading-paragraph-spacing: 0.8rem;
+        }
+
+        body[data-paragraph-spacing="normal"] {
+            --reading-paragraph-spacing: 1.2rem;
+        }
+
+        body[data-paragraph-spacing="large"] {
+            --reading-paragraph-spacing: 1.8rem;
+        }
+
+        body[data-margins="narrow"] {
+            --reading-margin-width: 8%;
+        }
+
+        body[data-margins="normal"] {
+            --reading-margin-width: 15%;
+        }
+
+        body[data-margins="wide"] {
+            --reading-margin-width: 20%;
+        }
+
+        body[data-align="left"] {
+            --reading-text-align: left;
+        }
+
+        body[data-align="justify"] {
+            --reading-text-align: justify;
+        }
+
+        body[data-align="right"] {
+            --reading-text-align: right;
+        }
+
+        body[data-hyphens="auto"] {
+            --reading-hyphens: auto;
+        }
+
+        body[data-hyphens="none"] {
+            --reading-hyphens: none;
+        }
+
+        body[data-brightness="normal"] {
+            --reading-brightness: 100%;
+        }
+
+        body[data-brightness="low"] {
+            --reading-brightness: 70%;
+        }
+
+        body[data-brightness="high"] {
+            --reading-brightness: 130%;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            height: 100%;
+            overflow-x: hidden;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background: var(--bg);
+            background-image: var(--bg-gradient);
+            color: var(--text-primary);
+            line-height: 1.6;
+            transition: background-color 0.3s ease, color 0.2s ease, filter 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            filter: brightness(var(--reading-brightness));
+        }
+
+        .reader-header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: var(--surface);
+            backdrop-filter: var(--blur-strong);
+            -webkit-backdrop-filter: var(--blur-strong);
+            border-bottom: 1px solid var(--border-light);
+            padding: 0.8rem clamp(1rem, 4vw, 2rem);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            height: var(--header-height);
+            box-shadow: var(--shadow-sm);
+            padding-top: max(0.8rem, var(--safe-area-top));
+        }
+
+        .book-info {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            min-width: 0;
+        }
+
+        .book-title-header {
+            font-weight: 700;
+            font-size: 1rem;
+            color: var(--text-primary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .book-chapter {
+            font-size: 0.8rem;
+            color: var(--text-tertiary);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: var(--radius-full);
+            background: var(--surface);
+            backdrop-filter: var(--blur);
+            border: 1px solid var(--border-light);
+            color: var(--text-tertiary);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition-bounce);
+            font-size: 1.2rem;
+        }
+
+        .btn-icon:hover {
+            background: var(--gradient-primary);
+            color: white;
+            border-color: transparent;
+            transform: translateY(-2px) scale(1.05);
+            box-shadow: var(--primary-glow);
+        }
+
+        .btn-icon.active {
+            background: var(--gradient-primary);
+            color: white;
+            border-color: transparent;
+        }
+
+        .reading-progress {
+            position: sticky;
+            top: var(--header-height);
+            z-index: 99;
+            width: 100%;
+            height: var(--progress-height);
+            background: var(--border-light);
+            cursor: pointer;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: var(--gradient-primary);
+            transition: width 0.1s ease;
+            position: relative;
+        }
+
+        .progress-tooltip {
+            position: absolute;
+            top: -30px;
+            right: -20px;
+            background: var(--surface-solid);
+            color: var(--text-primary);
+            padding: 0.3rem 0.8rem;
+            border-radius: var(--radius-full);
+            font-size: 0.7rem;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-md);
+            white-space: nowrap;
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+
+        .reading-progress:hover .progress-tooltip {
+            opacity: 1;
+        }
+
+        .reader-container {
+            flex: 1;
+            display: flex;
+            position: relative;
+        }
+
+        .reader-margin {
+            flex: 0 0 var(--reading-margin-width);
+            transition: flex-basis 0.3s ease;
+            position: relative;
+        }
+
+        .reader-content {
+            flex: 1;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+
+        .book-content {
+            font-family: var(--reading-font);
+            font-size: var(--reading-font-size);
+            line-height: var(--reading-line-height);
+            color: var(--text-primary);
+            hyphens: var(--reading-hyphens);
+            text-align: var(--reading-text-align);
+            word-wrap: break-word;
+            transition: all 0.2s ease;
+        }
+
+        .book-content h1 {
+            font-size: 2.2em;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+            text-align: left;
+        }
+
+        .book-content h2 {
+            font-size: 1.6em;
+            font-weight: 700;
+            margin: 1.5em 0 0.8em;
+            letter-spacing: -0.01em;
+        }
+
+        .book-content p {
+            margin-bottom: var(--reading-paragraph-spacing);
+            text-align: var(--reading-text-align);
+        }
+
+        .book-content p:last-child {
+            margin-bottom: 0;
+        }
+
+        .settings-panel {
+            position: fixed;
+            top: var(--header-height);
+            right: -400px;
+            width: min(380px, 90%);
+            height: calc(100vh - var(--header-height));
+            background: var(--surface);
+            backdrop-filter: var(--blur-strong);
+            border-left: 1px solid var(--border-light);
+            box-shadow: var(--shadow-xl);
+            transition: right 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            z-index: 150;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            padding-top: env(safe-area-inset-top);
+        }
+
+        .settings-panel.open {
+            right: 0;
+        }
+
+        .settings-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--border-light);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .settings-header h2 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            background: var(--gradient-sunset);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: 0;
+        }
+
+        .settings-content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.8rem;
+        }
+
+        .settings-section {
+            background: var(--surface-hover);
+            border-radius: var(--radius-lg);
+            padding: 1.2rem;
+            border: 1px solid var(--border-light);
+        }
+
+        .settings-section-title {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 1.2rem;
+            font-size: 1rem;
+        }
+
+        .settings-section-title i {
+            color: var(--primary);
+            font-size: 1rem;
+        }
+
+        .settings-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .settings-label {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .settings-options {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .settings-option {
+            padding: 0.4rem 1rem;
+            border-radius: var(--radius-full);
+            background: var(--surface-solid);
+            border: 1px solid var(--border);
+            color: var(--text-tertiary);
+            font-size: 0.8rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition-base);
+        }
+
+        .settings-option:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .settings-option.active {
+            background: var(--gradient-primary);
+            color: white;
+            border-color: transparent;
+            box-shadow: var(--primary-glow);
+        }
+
+        .theme-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(70px, 1fr));
+            gap: 0.8rem;
+            margin-top: 0.5rem;
+        }
+
+        .theme-card {
+            aspect-ratio: 1/0.8;
+            border-radius: var(--radius-md);
+            border: 2px solid var(--border);
+            cursor: pointer;
+            transition: var(--transition-bounce);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.4rem;
+            padding: 0.5rem;
+        }
+
+        .theme-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .theme-card.active {
+            border-color: var(--primary);
+            box-shadow: var(--primary-glow);
+        }
+
+        .range-slider {
+            width: 100%;
+            height: 6px;
+            border-radius: 6px;
+            background: var(--border);
+            -webkit-appearance: none;
+            appearance: none;
+            margin: 0.8rem 0;
+        }
+
+        .range-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: white;
+            border: 2px solid var(--primary);
+            box-shadow: 0 2px 8px rgba(99, 102, 241, 0.3);
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .range-slider::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+        }
+
+        .range-value {
+            font-size: 0.8rem;
+            color: var(--primary);
+            font-weight: 700;
+            margin-left: 0.5rem;
+        }
+
+        /* Панель закладок (слева) */
+        .bookmark-panel {
+            position: fixed;
+            top: var(--header-height);
+            left: -400px;
+            width: min(380px, 90%);
+            height: calc(100vh - var(--header-height));
+            background: var(--surface);
+            backdrop-filter: var(--blur-strong);
+            border-right: 1px solid var(--border-light);
+            box-shadow: var(--shadow-xl);
+            transition: left 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            z-index: 150;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .bookmark-panel.open {
+            left: 0;
+        }
+
+        .bookmark-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--border-light);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .bookmark-list {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1.2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .bookmark-item {
+            background: var(--surface-hover);
+            border-radius: var(--radius-lg);
+            padding: 1rem;
+            border-left: 6px solid var(--primary);
+            cursor: pointer;
+            transition: var(--transition-base);
+            position: relative;
+        }
+
+        .bookmark-item:hover {
+            transform: translateX(4px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .bookmark-checkbox {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            accent-color: var(--primary);
+            z-index: 2;
+        }
+
+        .bookmark-title {
+            font-weight: 700;
+            margin-left: 32px;
+            margin-bottom: 0.3rem;
+        }
+
+        .bookmark-meta {
+            font-size: 0.75rem;
+            color: var(--text-tertiary);
+            margin-left: 32px;
+            display: flex;
+            gap: 0.8rem;
+        }
+
+        .bookmark-actions {
+            position: absolute;
+            right: 12px;
+            top: 12px;
+            display: flex;
+            gap: 8px;
+        }
+
+        .bookmark-actions button {
+            background: none;
+            border: none;
+            color: var(--text-tertiary);
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .bookmark-actions button:hover {
+            color: var(--primary);
+        }
+
+        .bulk-actions-bar {
+            padding: 12px 16px;
+            border-top: 1px solid var(--border-light);
+            display: flex;
+            gap: 12px;
+            justify-content: space-between;
+            background: var(--surface);
+        }
+
+        .bulk-btn {
+            padding: 8px 16px;
+            border-radius: var(--radius-full);
+            background: var(--surface-solid);
+            border: 1px solid var(--border);
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: var(--transition-base);
+        }
+
+        .bulk-btn.danger:hover {
+            border-color: var(--danger);
+            color: var(--danger);
+        }
+
+        /* Панель комментариев */
+        .comments-panel {
+            position: fixed;
+            top: var(--header-height);
+            left: -400px;
+            width: min(380px, 90%);
+            height: calc(100vh - var(--header-height));
+            background: var(--surface);
+            backdrop-filter: var(--blur-strong);
+            border-right: 1px solid var(--border-light);
+            box-shadow: var(--shadow-xl);
+            transition: left 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            z-index: 150;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .comments-panel.open {
+            left: 0;
+        }
+
+        .comments-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--border-light);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .comment-input-group {
+            padding: 1rem 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .comment-input {
+            width: 100%;
+            padding: 0.9rem 1.2rem;
+            border-radius: var(--radius-lg);
+            border: 2px solid var(--border-light);
+            background: var(--surface-solid);
+            color: var(--text-primary);
+            font-size: 0.95rem;
+            resize: vertical;
+        }
+
+        .comment-input:focus {
+            border-color: var(--primary);
+            outline: none;
+        }
+
+        .comment-meta-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .btn-send {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--gradient-primary);
+            color: white;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .comments-list {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1.2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .comment-item {
+            background: var(--surface-hover);
+            border-radius: var(--radius-lg);
+            padding: 1rem;
+            border-left: 4px solid var(--primary);
+            position: relative;
+        }
+
+        .comment-author {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .comment-avatar {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: var(--gradient-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.7rem;
+        }
+
+        .comment-text {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 0.3rem;
+            word-break: break-word;
+        }
+
+        .comment-time {
+            font-size: 0.65rem;
+            color: var(--text-tertiary);
+        }
+
+        .comment-report {
+            position: absolute;
+            bottom: 8px;
+            right: 12px;
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-size: 0.8rem;
+        }
+
+        .btn-register {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.8rem 1.5rem;
+            border-radius: var(--radius-full);
+            font-weight: 600;
+            font-size: 0.95rem;
+            background: var(--surface-solid);
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+            cursor: pointer;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(12px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: var(--surface-solid);
+            border-radius: var(--radius-xl);
+            padding: 2rem;
+            max-width: 450px;
+            width: 100%;
+        }
+
+        .color-input-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 10px 0;
+        }
+
+        .color-input-row label {
+            width: 100px;
+        }
+
+        .color-input-row input {
+            flex: 1;
+            height: 40px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 0 8px;
+        }
+
+        .notification {
+            position: fixed;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--surface-solid);
+            border-radius: var(--radius-full);
+            padding: 0.9rem 1.8rem;
+            box-shadow: var(--shadow-xl);
+            border-left: 6px solid var(--success);
+            display: none;
+            z-index: 1000;
+        }
+
+        .pagination-controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .page-btn {
+            background: var(--surface-solid);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-full);
+            padding: 0.5rem 1rem;
+            cursor: pointer;
+        }
+
+        /* ПЛАВАЮЩИЙ ЯРЛЫК КОММЕНТАРИЕВ */
+        .comments-float-btn {
+            position: fixed;
+            left: 20px;
+            bottom: 50%;
+            transform: translateY(50%);
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: var(--gradient-primary);
+            box-shadow: var(--shadow-xl), var(--primary-glow);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 200;
+            transition: var(--transition-bounce);
+            border: none;
+            font-size: 1.5rem;
+        }
+
+        .comments-float-btn.hidden {
+            display: none;
+        }
+
+        .comments-float-btn:hover {
+            transform: translateY(50%) scale(1.1);
+            box-shadow: var(--shadow-2xl);
+        }
+
+        @media (max-width: 768px) {
+            .comments-float-btn {
+                width: 48px;
+                height: 48px;
+                font-size: 1.2rem;
+                left: 12px;
+            }
+            .settings-panel,
+            .bookmark-panel,
+            .comments-panel {
+                width: 85%;
+            }
+        }
+    </style>
+</head>
+
+<body data-theme="light" data-reading-theme="classic" data-font="inter" data-font-size="medium"
+    data-line-height="normal" data-paragraph-spacing="normal" data-margins="normal" data-align="justify"
+    data-hyphens="auto" data-brightness="normal">
+
+    <header class="reader-header">
+        <button class="btn-icon" onclick="toggleBookmarkPanel()"><i class="fas fa-bookmark"></i></button>
+        <div class="book-info">
+            <span class="book-title-header">Название книги 1</span>
+            <span class="book-chapter">Глава 1</span>
+        </div>
+        <div class="header-actions">
+            <button class="btn-icon" onclick="openComments()"><i class="fas fa-comment"></i><span style="font-size:0.7rem;" id="commentCount">0</span></button>
+            <button class="btn-icon" onclick="toggleSettings()"><i class="fas fa-sliders-h"></i></button>
+        </div>
+    </header>
+
+    <!-- ПЛАВАЮЩИЙ ЯРЛЫК КОММЕНТАРИЕВ СЛЕВА -->
+    <button class="comments-float-btn" id="commentsFloatBtn" onclick="openComments()" title="Комментарии (C)">
+        <i class="fas fa-comment-dots"></i>
+    </button>
+
+    <div class="reading-progress" id="progressContainer" onclick="jumpToPosition(event)">
+        <div class="progress-bar" id="progressBar" style="width: 24%;"></div>
+    </div>
+
+    <div class="reader-container">
+        <div class="reader-content">
+            <div class="book-content" id="bookContent">
+                <h1>Название книги 1</h1>
+                <h2>Глава 1. Начало пути</h2>
+                <p>Ветер тихо шелестел листвой старых кленов, растущих вдоль университетской аллеи. Алексей стоял у окна
+                    библиотеки и смотрел, как первые осенние листья медленно кружатся в воздухе. В руках он держал
+                    потрепанный том стихов Серебряного века — книга, доставшаяся ему от деда.</p>
+                <p>— Вы тоже любите Мандельштама? — раздался тихий голос за спиной.</p>
+                <p>— Это мой дедушкин экземпляр, — ответил он, открывая титульный лист. — С его пометками.</p>
+                <p>Их разговор продолжился до самого вечера. Библиотекарь уже дважды намекала, что пора закрывать, но
+                    они не замечали времени. Так началась история, которую Алексей будет вспоминать много лет спустя.
+                </p>
+            </div>
+            <div class="pagination-controls">
+                <button class="page-btn" id="prevPageBtn"><i class="fas fa-chevron-left"></i> Назад</button>
+                <span class="page-indicator" id="pageIndicator">Страница 1 / 1</span>
+                <button class="page-btn" id="nextPageBtn">Вперед <i class="fas fa-chevron-right"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <div id="settingsPanel" class="settings-panel">
+        <div class="settings-header"><h2>Настройки</h2><button class="btn-icon" onclick="toggleSettings()"><i class="fas fa-times"></i></button></div>
+        <div class="settings-content">
+            <div class="settings-section"><div class="settings-section-title"><i class="fas fa-text-height"></i> Вид текста</div>
+                <div class="settings-row"><span class="settings-label">Размер шрифта</span><input type="range" class="range-slider" id="fontSlider" min="12" max="42" value="18" oninput="changeFontSize(this.value)"><span class="range-value" id="fontSizeVal">18px</span></div>
+                <div class="settings-row"><span class="settings-label">Высота строки</span><div class="settings-options"><button class="settings-option" onclick="setLineHeight('small')">1.4</button><button class="settings-option active" onclick="setLineHeight('normal')">1.6</button><button class="settings-option" onclick="setLineHeight('large')">1.8</button></div></div>
+                <div class="settings-row"><span class="settings-label">Выравнивание</span><div class="settings-options"><button class="settings-option" onclick="setTextAlign('left')">Левое</button><button class="settings-option active" onclick="setTextAlign('justify')">По ширине</button></div></div>
+            </div>
+            <div class="settings-section"><div class="settings-section-title"><i class="fas fa-font"></i> Шрифт</div><div class="settings-options"><button class="settings-option active" onclick="setFont('inter')">Inter</button><button class="settings-option" onclick="setFont('merriweather')">Merriweather</button></div></div>
+            <div class="settings-section"><div class="settings-section-title"><i class="fas fa-palette"></i> Тема чтения</div><div class="theme-grid"><div class="theme-card active" onclick="setReadingTheme('classic')"><div class="theme-preview" style="background:#faf7f2;"></div><span>Классика</span></div><div class="theme-card" onclick="setReadingTheme('sepia')"><div class="theme-preview" style="background:#fbf7e9;"></div><span>Сепия</span></div><div class="theme-card" onclick="setReadingTheme('night')"><div class="theme-preview" style="background:#1a1e24;"></div><span>Ночь</span></div></div></div>
+            <div class="settings-section"><button class="btn-register" onclick="openCustomThemeModal()" style="width:100%"><i class="fas fa-paintbrush"></i> Своя тема</button></div>
+            <div class="settings-section"><button class="btn-register" onclick="resetReadingSettings()" style="width:100%">Сбросить настройки</button></div>
+        </div>
+    </div>
+
+    <div id="customThemeModal" class="modal">
+        <div class="modal-content"><h2>Своя тема</h2><div class="color-input-row"><label>Фон:</label><input type="color" id="themeBgColor" value="#faf7f2"></div><div class="color-input-row"><label>Текст:</label><input type="color" id="themeTextColor" value="#2c3e50"></div><div class="color-input-row"><label>Акцент:</label><input type="color" id="themeAccentColor" value="#8b5cf6"></div><button class="btn-register" onclick="applyCustomTheme()">Применить</button><button class="btn-register" onclick="closeCustomThemeModal()">Отмена</button></div>
+    </div>
+
+    <!-- Панель закладок с выбором -->
+    <div id="bookmarkPanel" class="bookmark-panel">
+        <div class="bookmark-header"><h3>Закладки</h3><button class="btn-register" onclick="openBookmarkModal()"><i class="fas fa-plus"></i> Создать</button></div>
+        <div class="bookmark-list" id="bookmarkList"></div>
+        <div class="bulk-actions-bar"><button class="bulk-btn" id="selectAllBookmarksBtn"><i class="fas fa-check-double"></i> Выбрать все</button><button class="bulk-btn danger" id="deleteSelectedBookmarksBtn"><i class="fas fa-trash-alt"></i> Удалить выбранные</button></div>
+    </div>
+
+    <!-- Панель комментариев -->
+    <div id="commentsPanel" class="comments-panel">
+        <div class="comments-header"><h3>Комментарии <span id="commentsHeaderCount">(0)</span></h3><button class="btn-icon" onclick="closeComments()"><i class="fas fa-times"></i></button></div>
+        <div class="comment-input-group"><textarea id="commentInput" class="comment-input" placeholder="Напишите комментарий..." maxlength="300"></textarea><div class="comment-meta-info"><span id="charCounter">0 / 300</span><button class="btn-send" id="sendCommentBtn"><i class="fas fa-paper-plane"></i></button></div></div>
+        <div class="comments-list" id="commentsList"></div>
+    </div>
+
+    <div id="bookmarkModal" class="modal">
+        <div class="modal-content"><h2 id="bmModalTitle">Создать закладку</h2><input type="text" id="bookmarkNameInput" class="comment-input" placeholder="Название закладки" style="margin:10px 0"><div style="display: flex; gap: 10px; margin-top: 20px;"><button class="btn-register" onclick="closeBookmarkModal()">Отмена</button><button class="btn-register" id="saveBookmarkBtn">Сохранить</button></div></div>
+    </div>
+
+    <!-- Модальное окно для жалобы -->
+    <div id="reportModal" class="modal">
+        <div class="modal-content"><h2><i class="fas fa-flag"></i> Пожаловаться</h2><textarea id="reportReasonInput" class="comment-input" placeholder="Опишите причину жалобы..." style="min-height:100px;" maxlength="500"></textarea><div style="font-size:0.7rem; margin:5px 0;" id="reportCharCounter">0 / 500</div><div style="display:flex; gap:10px; justify-content:flex-end;"><button class="btn-register" onclick="closeReportModal()">Отмена</button><button class="btn-register" id="submitReportBtn" style="background:var(--danger); color:white;">Отправить</button></div></div>
+    </div>
+
+    <div id="notification" class="notification"><span id="notificationMessage">Готово</span></div>
+
+    <script>
+        let settingsOpen = false, bookmarkPanelOpen = false, commentsOpen = false;
+        let bookmarksArray = [], commentsArray = [];
+        let currentEditBookmarkId = null;
+        let currentPage = 1, totalPages = 1, pageContent = [];
+        let selectedBookmarkSet = new Set();
+        let currentReportCommentIndex = null;
+
+        function showNotification(msg) { let n = document.getElementById('notification'); document.getElementById('notificationMessage').innerText = msg; n.style.display = 'flex'; setTimeout(() => n.style.display = 'none', 2500); }
+        function escapeHtml(s) { return s.replace(/[&<>]/g, function(m) { return m === '&' ? '&amp;' : (m === '<' ? '&lt;' : '&gt;'); }); }
+
+        function setFont(f) { document.body.setAttribute('data-font', f); localStorage.setItem('spectra_font', f); }
+        function setLineHeight(h) { document.body.setAttribute('data-line-height', h); }
+        function setTextAlign(a) { document.body.setAttribute('data-align', a); }
+        function setReadingTheme(t) { document.body.setAttribute('data-reading-theme', t); localStorage.setItem('spectra_theme', t); document.querySelectorAll('.theme-card').forEach(c => c.classList.remove('active')); if(t==='classic') document.querySelector('.theme-card[onclick*="classic"]')?.classList.add('active'); if(t==='sepia') document.querySelector('.theme-card[onclick*="sepia"]')?.classList.add('active'); if(t==='night') document.querySelector('.theme-card[onclick*="night"]')?.classList.add('active'); }
+        function changeFontSize(val) { let px = val + 'px'; document.body.style.setProperty('--reading-font-size', px); document.getElementById('fontSizeVal').innerText = px; localStorage.setItem('spectra_custom_font_size', val); }
+        function resetReadingSettings() { setFont('inter'); setLineHeight('normal'); setTextAlign('justify'); setReadingTheme('classic'); showNotification('Настройки сброшены'); }
+        function openCustomThemeModal() { document.getElementById('customThemeModal').style.display = 'flex'; }
+        function closeCustomThemeModal() { document.getElementById('customThemeModal').style.display = 'none'; }
+        function applyCustomTheme() { let bg = document.getElementById('themeBgColor').value; let text = document.getElementById('themeTextColor').value; let accent = document.getElementById('themeAccentColor').value; let style = document.createElement('style'); style.id = 'custom-style'; style.textContent = `body[data-custom-theme="custom"]{--bg:${bg};--text-primary:${text};--primary:${accent};--surface-solid:${bg}ee;--border:${accent}80;}`; document.head.appendChild(style); document.body.setAttribute('data-custom-theme', 'custom'); closeCustomThemeModal(); showNotification('Тема применена'); }
+
+        function toggleSettings() { let p = document.getElementById('settingsPanel'); settingsOpen = !settingsOpen; if (settingsOpen) { p.classList.add('open'); closeBookmarkPanel(); closeComments(); } else p.classList.remove('open'); }
+        function toggleBookmarkPanel() { let p = document.getElementById('bookmarkPanel'); bookmarkPanelOpen = !bookmarkPanelOpen; if (bookmarkPanelOpen) { p.classList.add('open'); closeSettings(); closeComments(); renderBookmarks(); } else p.classList.remove('open'); }
+        function openComments() { 
+            let p = document.getElementById('commentsPanel'); 
+            commentsOpen = true; 
+            p.classList.add('open'); 
+            closeSettings(); 
+            closeBookmarkPanel(); 
+            document.getElementById('commentsFloatBtn').classList.add('hidden');
+        }
+        function closeComments() { 
+            document.getElementById('commentsPanel').classList.remove('open'); 
+            commentsOpen = false; 
+            document.getElementById('commentsFloatBtn').classList.remove('hidden');
+        }
+        function closeSettings() { document.getElementById('settingsPanel').classList.remove('open'); settingsOpen = false; }
+        function closeBookmarkPanel() { document.getElementById('bookmarkPanel').classList.remove('open'); bookmarkPanelOpen = false; selectedBookmarkSet.clear(); renderBookmarks(); }
+
+        function loadBookmarks() { let s = localStorage.getItem('spectra_bookmarks'); if (s) bookmarksArray = JSON.parse(s); renderBookmarks(); }
+        function saveBookmarks() { localStorage.setItem('spectra_bookmarks', JSON.stringify(bookmarksArray)); }
+        function renderBookmarks() {
+            let list = document.getElementById('bookmarkList'); if (!list) return;
+            list.innerHTML = '';
+            bookmarksArray.forEach((bm, idx) => {
+                let div = document.createElement('div'); div.className = 'bookmark-item';
+                let checked = selectedBookmarkSet.has(idx) ? 'checked' : '';
+                div.innerHTML = `<input type="checkbox" class="bookmark-checkbox" data-idx="${idx}" ${checked} onclick="event.stopPropagation(); toggleBookmarkSelect(${idx})"><div class="bookmark-title">${escapeHtml(bm.name)}</div><div class="bookmark-meta"><span>стр. ${bm.page}</span><span>${bm.date || new Date().toLocaleDateString()}</span></div><div class="bookmark-actions"><button onclick="event.stopPropagation(); editBookmark(${idx})"><i class="fas fa-edit"></i></button><button onclick="event.stopPropagation(); deleteBookmark(${idx})"><i class="fas fa-trash-alt"></i></button></div>`;
+                div.onclick = (e) => { if (!e.target.closest('.bookmark-checkbox') && !e.target.closest('.bookmark-actions')) goToBookmark(bm.page); };
+                list.appendChild(div);
+            });
+        }
+        function toggleBookmarkSelect(idx) { if (selectedBookmarkSet.has(idx)) selectedBookmarkSet.delete(idx); else selectedBookmarkSet.add(idx); renderBookmarks(); }
+        function selectAllBookmarks() { if (selectedBookmarkSet.size === bookmarksArray.length) selectedBookmarkSet.clear(); else for (let i = 0; i < bookmarksArray.length; i++) selectedBookmarkSet.add(i); renderBookmarks(); showNotification(selectedBookmarkSet.size === bookmarksArray.length ? 'Выбраны все' : 'Снят выбор'); }
+        function deleteSelectedBookmarks() { if (selectedBookmarkSet.size === 0) { showNotification('Нет выбранных'); return; } if (confirm(`Удалить ${selectedBookmarkSet.size} закладок?`)) { let newArr = bookmarksArray.filter((_, idx) => !selectedBookmarkSet.has(idx)); bookmarksArray = newArr; selectedBookmarkSet.clear(); saveBookmarks(); renderBookmarks(); showNotification('Удалено'); } }
+        function goToBookmark(page) { if (page >= 1 && page <= totalPages) { currentPage = page; renderPage(); updateProgress((currentPage / totalPages) * 100); closeBookmarkPanel(); showNotification(`Переход на стр. ${page}`); } else showNotification(`Страница ${page} не существует`); }
+        function openBookmarkModal(editId = null) { currentEditBookmarkId = editId; let modal = document.getElementById('bookmarkModal'); modal.style.display = 'flex'; if (editId !== null) { let b = bookmarksArray[editId]; document.getElementById('bookmarkNameInput').value = b.name; document.getElementById('bmModalTitle').innerText = 'Редактировать'; } else { document.getElementById('bookmarkNameInput').value = ''; document.getElementById('bmModalTitle').innerText = 'Создать закладку'; } }
+        function closeBookmarkModal() { document.getElementById('bookmarkModal').style.display = 'none'; currentEditBookmarkId = null; }
+        function saveBookmark() { let name = document.getElementById('bookmarkNameInput').value.trim() || 'Закладка'; let page = currentPage; let date = new Date().toLocaleDateString(); if (currentEditBookmarkId !== null) { bookmarksArray[currentEditBookmarkId] = { name, page, date }; showNotification('Обновлено'); } else { bookmarksArray.push({ name, page, date }); showNotification(`Закладка: стр. ${page}`); } saveBookmarks(); renderBookmarks(); closeBookmarkModal(); }
+        function editBookmark(id) { openBookmarkModal(id); }
+        function deleteBookmark(id) { if (confirm('Удалить?')) { bookmarksArray.splice(id, 1); saveBookmarks(); let newSet = new Set(); selectedBookmarkSet.forEach(i => { if (i > id) newSet.add(i - 1); else if (i < id) newSet.add(i); }); selectedBookmarkSet = newSet; renderBookmarks(); showNotification('Удалено'); } }
+        function updateProgress(p) { document.getElementById('progressBar').style.width = p + '%'; }
+        function jumpToPosition(e) { let rect = document.getElementById('progressContainer').getBoundingClientRect(); let p = Math.round(((e.clientX - rect.left) / rect.width) * 100); updateProgress(Math.min(100, Math.max(0, p))); showNotification(`${p}%`); }
+
+        function updateCharCount() { let inp = document.getElementById('commentInput'); let len = inp.value.length; document.getElementById('charCounter').innerText = `${len}/300`; }
+        function loadComments() { let s = localStorage.getItem('spectra_comments'); if (s) commentsArray = JSON.parse(s); updateCommentCounter(); renderComments(); }
+        function saveComments() { localStorage.setItem('spectra_comments', JSON.stringify(commentsArray)); updateCommentCounter(); }
+        function updateCommentCounter() { let cnt = commentsArray.length; document.getElementById('commentCount').innerText = cnt; document.getElementById('commentsHeaderCount').innerText = `(${cnt})`; }
+        function addComment() { let input = document.getElementById('commentInput'); let raw = input.value.trim(); if (!raw) { showNotification('Введите текст'); return; } if (raw.length > 300) { showNotification('Лимит 300 символов'); return; } commentsArray.unshift({ author: 'Вы', text: escapeHtml(raw), time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) }); saveComments(); renderComments(); input.value = ''; updateCharCount(); showNotification('Комментарий добавлен'); }
+        function openReportModal(commentId) { currentReportCommentIndex = commentId; let modal = document.getElementById('reportModal'); document.getElementById('reportReasonInput').value = ''; document.getElementById('reportCharCounter').innerText = '0 / 500'; modal.style.display = 'flex'; }
+        function closeReportModal() { document.getElementById('reportModal').style.display = 'none'; currentReportCommentIndex = null; }
+        function submitReport() { let reason = document.getElementById('reportReasonInput').value.trim(); if (!reason) { showNotification('Укажите причину'); return; } if (reason.length < 5) { showNotification('Минимум 5 символов'); return; } showNotification('Жалоба отправлена модератору'); closeReportModal(); }
+        function updateReportCharCount() { let inp = document.getElementById('reportReasonInput'); if (inp) { let len = inp.value.length; document.getElementById('reportCharCounter').innerText = `${len} / 500`; } }
+        function renderComments() { let list = document.getElementById('commentsList'); if (!list) return; list.innerHTML = ''; commentsArray.forEach((c, idx) => { let div = document.createElement('div'); div.className = 'comment-item'; div.innerHTML = `<div class="comment-author"><span class="comment-avatar">${c.author[0]}</span><span>${escapeHtml(c.author)}</span><span class="comment-time">${c.time}</span></div><div class="comment-text">${c.text}</div><button class="comment-report" onclick="openReportModal(${idx})"><i class="fas fa-flag"></i> Жалоба</button>`; list.appendChild(div); }); }
+
+        function initPagination() {
+            let container = document.getElementById('bookContent'); let html = container.innerHTML;
+            let temp = document.createElement('div'); temp.innerHTML = html; let children = Array.from(temp.children);
+            totalPages = Math.ceil(children.length / 2);
+            for (let i = 0; i < totalPages; i++) { let start = i * 2; pageContent.push(children.slice(start, start + 2).map(el => el.outerHTML).join('')); }
+            if (totalPages === 0) { pageContent = [html]; totalPages = 1; }
+            currentPage = 1; renderPage();
+            document.getElementById('prevPageBtn').onclick = () => { if (currentPage > 1) { currentPage--; renderPage(); updateProgress((currentPage / totalPages) * 100); } };
+            document.getElementById('nextPageBtn').onclick = () => { if (currentPage < totalPages) { currentPage++; renderPage(); updateProgress((currentPage / totalPages) * 100); } };
+        }
+        function renderPage() { document.getElementById('bookContent').innerHTML = pageContent[currentPage - 1]; document.getElementById('pageIndicator').innerText = `Страница ${currentPage} / ${totalPages}`; }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initPagination(); loadBookmarks(); loadComments();
+            document.getElementById('sendCommentBtn').addEventListener('click', addComment);
+            document.getElementById('commentInput').addEventListener('input', updateCharCount);
+            document.getElementById('saveBookmarkBtn').onclick = saveBookmark;
+            document.getElementById('selectAllBookmarksBtn').onclick = selectAllBookmarks;
+            document.getElementById('deleteSelectedBookmarksBtn').onclick = deleteSelectedBookmarks;
+            document.getElementById('submitReportBtn').onclick = submitReport;
+            let repInp = document.getElementById('reportReasonInput'); if (repInp) repInp.addEventListener('input', updateReportCharCount);
+            updateProgress(24);
+            window.addEventListener('click', (e) => {
+                if (e.target.classList.contains('modal')) e.target.style.display = 'none';
+                if (settingsOpen && !e.target.closest('.settings-panel') && !e.target.closest('[onclick="toggleSettings()"]')) closeSettings();
+                if (bookmarkPanelOpen && !e.target.closest('.bookmark-panel') && !e.target.closest('[onclick="toggleBookmarkPanel()"]')) closeBookmarkPanel();
+                if (commentsOpen && !e.target.closest('.comments-panel') && !e.target.closest('[onclick="openComments()"]') && !e.target.closest('.comments-float-btn')) closeComments();
+            });
+            document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeSettings(); closeBookmarkPanel(); closeComments(); document.querySelectorAll('.modal').forEach(m => m.style.display = 'none'); } });
+        });
+    </script>
+</body>
+
+</html>
